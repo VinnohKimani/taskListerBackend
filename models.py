@@ -25,16 +25,13 @@ class User(db.Model, SerializerMixin):
     role = db.Column(
         db.Enum("admin", "user", name="user_roles"),
         nullable=False,
-        serve_default="user",
+        server_default="user",
     )
     password = db.Column(db.VARCHAR, nullable=False)
-    created_at = db.Column(db.DateTime(), defualt = datetime.utcnow())
+    created_at = db.Column(db.DateTime(), default = datetime.utcnow())
     upadate_at = db.Column(
         db.DateTime(), default=datetime.utcnow, onupdate=datetime.utcnow
     )
-    tasks = db.relationship("Task", back_populates="user", cascade="all, delete-orphan")
-    # prevent recursion
-    serialize_rules = ("-password", "-tasks.user")
 
 class Task(db.Model, SerializerMixin):
     __tablename__ = "tasks"

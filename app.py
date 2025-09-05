@@ -5,7 +5,7 @@ from models import db
 
 app = Flask(__name__)
 
-app.config["SQLALCHEMY_DATEBASE_URI"] = "sqlite:///taskLister"
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///taskLister.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 app.config["SQLALCHEMY_ECHO"] = True
 app.config["BUDDLE_ERRORS"] = True
