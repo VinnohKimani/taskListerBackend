@@ -10,6 +10,9 @@ flask-migrate = "*"
 sqlalchemy-serializer = "*"
 sqlalchemy = "*"
 flask-sqlalchemy = "*"
+flask-cors = "*"
+flask-bcrypt = "*"
+python-dotenv = "*"
 
 [dev-packages]
 
