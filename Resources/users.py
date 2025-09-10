@@ -1,4 +1,5 @@
 import re
+from flask import request
 
 from flask_restful import Resource, reqparse, abort
 from flask_jwt_extended import (
@@ -44,6 +45,9 @@ class SignUpResource(Resource):
         self.parser.add_argument(
             "last_name", type=str, required=True, help="Last name is required"
         )
+        self.parser.add_argument(
+            "email", type=str, required=True, help="Email is required"
+        )
         self.parser.add_argument("role", type=str, required=False)
 
         self.parser.add_argument(
@@ -52,9 +56,10 @@ class SignUpResource(Resource):
 
     def post(self):
         data = self.parser.parse_args()
+        # data = request.get_json()
 
         try:
-            valid_email = validate_email(data["email"]).email()
+            valid_email = validate_email(data["email"]).email
         except EmailNotValidError as e:
             abort(400, message=str(e))
 
@@ -64,7 +69,7 @@ class SignUpResource(Resource):
 
         validate_password(data["password"])
         hashed_password = bcrypt.generate_password_hash(data["password"]).decode(
-            "utf-b"
+            "utf-8"
         )
 
         role = data.get("role")
@@ -86,6 +91,7 @@ class SignUpResource(Resource):
             "message": "SignUp successfull",
             "access_token": token,
         }, 201
+
 
 class LoginResource(Resource):
     def __init__(self):
@@ -114,7 +120,8 @@ class LoginResource(Resource):
             "access_token": token,
         }, 200
 
-# Admins resource for users  
+
+# Admins resource for users
 class UsersResource(Resource):
     @jwt_required()
     def get(self, user_id=None):

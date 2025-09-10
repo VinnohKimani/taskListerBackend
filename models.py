@@ -32,6 +32,9 @@ class User(db.Model, SerializerMixin):
     upadate_at = db.Column(
         db.DateTime(), default=datetime.utcnow, onupdate=datetime.utcnow
     )
+    tasks = db.relationship("Task", back_populates="user", cascade="all, delete-orphan")
+    # prevent recursion
+    serialize_rules = ("-password", "-tasks.user")
 
 class Task(db.Model, SerializerMixin):
     __tablename__ = "tasks"
