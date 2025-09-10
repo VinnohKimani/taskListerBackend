@@ -24,7 +24,7 @@ api = Api(app)
 jwt = JWTManager(app)
 CORS(
     app,
-    resources={r"/*": {"origins": "https://tourmaline-zuccutto-6ebb48.netlify.app/"}},
+    resources={r"/*": {"origins": "https://tourmaline-zuccutto-6ebb48.netlify.app"}},
     supports_credentials=True,
 )
 load_dotenv()
