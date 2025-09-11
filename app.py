@@ -19,7 +19,7 @@ app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 app.config["JWT_SECRET_KEY"] = os.getenv("JWT_SECRET_KEY")
 app.config["JWT_ACCESS_TOKEN_EXPIRES"] = timedelta(hours=1)
 app.config["SQLALCHEMY_ECHO"] = True
-app.config["BUDDLE_ERRORS"] = True
+app.config["BUNDLE_ERRORS"] = True
 
 api = Api(app)
 jwt = JWTManager(app)
@@ -29,7 +29,7 @@ CORS(
     supports_credentials=True,
 )
 
-Migrate = Migrate(app, db)
+migrate = Migrate(app, db)
 db.init_app(app)
 bcrypt.init_app(app)
 
