@@ -11,6 +11,7 @@ from flask_cors import CORS
 from Resources.users import SignUpResource, LoginResource, UsersResource
 from Resources.tasks import TaskResource
 
+load_dotenv()
 app = Flask(__name__)
 
 app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
@@ -27,7 +28,6 @@ CORS(
     resources={r"/*": {"origins": "https://tasklisterapp.netlify.app"}},
     supports_credentials=True,
 )
-load_dotenv()
 
 Migrate = Migrate(app, db)
 db.init_app(app)
