@@ -25,7 +25,7 @@ api = Api(app)
 jwt = JWTManager(app)
 CORS(
     app,
-    resources={r"/*": {"origins": "https://effortless-truffle-89736d.netlify.app/"}},
+    resources={r"/*": {"origins": "/*"}},
     supports_credentials=True,
 )
 
