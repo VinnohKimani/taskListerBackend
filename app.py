@@ -25,7 +25,7 @@ api = Api(app)
 jwt = JWTManager(app)
 CORS(
     app,
-    resources={r"/*": {"origins": ["http://127.0.0.1:5173"]}},
+    resources={r"/*": {"origins": ["https://tasklistar.netlify.app"]}},
     supports_credentials=True,
 )
 
