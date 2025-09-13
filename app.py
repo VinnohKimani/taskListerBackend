@@ -25,7 +25,7 @@ api = Api(app)
 jwt = JWTManager(app)
 CORS(
     app,
-    resources={r"/*": {"origins": "/*"}},
+    resources={r"/*": {"origins": ["http://127.0.0.1:5173"]}},
     supports_credentials=True,
 )
 
