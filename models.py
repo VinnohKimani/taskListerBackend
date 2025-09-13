@@ -29,7 +29,7 @@ class User(db.Model, SerializerMixin):
     )
     password = db.Column(db.VARCHAR, nullable=False)
     created_at = db.Column(db.DateTime(), default = datetime.utcnow())
-    upadate_at = db.Column(
+    upadated_at = db.Column(
         db.DateTime(), default=datetime.utcnow, onupdate=datetime.utcnow
     )
     tasks = db.relationship("Task", back_populates="user", cascade="all, delete-orphan")
